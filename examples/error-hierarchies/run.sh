@@ -10,13 +10,10 @@ harness_init
     "$example_dir/cpp/exceptions.cpp" -o "$HARNESS_BUILD_DIR/exceptions"
 "${CXX:-clang++}" -std=c++23 -Wall -Wextra -Werror \
     "$example_dir/cpp/expected.cpp" -o "$HARNESS_BUILD_DIR/expected"
-"${RUSTC:-rustc}" --edition=2021 -D warnings \
-    "$example_dir/rust/result.rs" -o "$HARNESS_BUILD_DIR/result"
-"${RUSTC:-rustc}" --edition=2021 -D warnings -C panic=unwind \
-    "$example_dir/rust/panic.rs" -o "$HARNESS_BUILD_DIR/panic"
+harness_build_rust "$example_dir/rust/Cargo.toml"
 
 run_sample exceptions 'C++: exceptions' "$HARNESS_BUILD_DIR/exceptions"
 run_sample expected 'C++: std::expected' "$HARNESS_BUILD_DIR/expected"
-run_sample result 'Rust: Result' "$HARNESS_BUILD_DIR/result"
+run_sample result 'Rust: Result' "$HARNESS_BUILD_DIR/debug/result"
 run_sample panic 'Rust: caught panic payload' \
-    env RUST_BACKTRACE=0 "$HARNESS_BUILD_DIR/panic"
+    env RUST_BACKTRACE=0 "$HARNESS_BUILD_DIR/debug/panic"

@@ -10,6 +10,7 @@ ownership-self-address Observe Rust moves, borrows, and object addresses
 thread-lifetime        Observe C++ termination from an unjoined thread
 thread-errors          Compare cross-thread failures in C++ and Rust
 noexcept-moves         Compare C++ and Rust moves during vector growth
+macro                  Run Rust macro practice with Cargo
 EOF
 }
 
@@ -29,6 +30,10 @@ run_example() {
             ;;
         noexcept-moves)
             sh "$repo_dir/examples/noexcept-moves/run.sh"
+            ;;
+        macro)
+            shift
+            sh "$repo_dir/examples/macro/rust/run.sh" "$@"
             ;;
         *)
             printf 'Unknown example: %s\n\n' "$1" >&2
@@ -64,6 +69,6 @@ case "${1:-list}" in
         usage
         ;;
     *)
-        run_example "$1"
+        run_example "$@"
         ;;
 esac

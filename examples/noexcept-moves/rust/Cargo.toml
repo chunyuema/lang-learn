@@ -1,0 +1,27 @@
+[package]
+name = "noexcept-moves"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[profile.dev]
+panic = "unwind"
+
+[lints.rust]
+warnings = "deny"
+
+[[bin]]
+name = "vec_growth"
+path = "vec_growth.rs"
+
+[[bin]]
+name = "string_move"
+path = "string_move.rs"
+
+[[bin]]
+name = "try_reserve"
+path = "try_reserve.rs"
+
+[[bin]]
+name = "unwind_boundary"
+path = "unwind_boundary.rs"

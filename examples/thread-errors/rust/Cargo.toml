@@ -1,0 +1,20 @@
+[package]
+name = "thread-errors"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lints.rust]
+warnings = "deny"
+
+[[bin]]
+name = "panic_join"
+path = "panic_join.rs"
+
+[[bin]]
+name = "result_join"
+path = "result_join.rs"
+
+[[bin]]
+name = "channel_loss"
+path = "channel_loss.rs"
