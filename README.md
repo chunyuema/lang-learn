@@ -19,7 +19,9 @@ Run one example or every example:
 
 These commands show the programs' actual output so you can compare it directly with the source and validate the demonstrated behavior.
 
-The runner builds in temporary directories where practical. Rust's Cargo output is written to `target/`, which is ignored by Git.
+Rust examples use Cargo. From the directory containing an example’s `Cargo.toml`, use `cargo run` for a single executable or `cargo run --bin <name>` when the manifest lists several. C++ examples are built directly with the C++ compiler.
+
+The topic runners use temporary build directories where practical. Cargo’s default `target/` directory is ignored by Git.
 
 ## Repository layout
 
@@ -62,7 +64,7 @@ The [Notion notes](https://springbound.notion.site/Error-hierarchies-exceptions-
 | `examples/error-hierarchies/rust/result.rs` | Nested errors, exhaustive matching, and propagation through `?` and `From`. |
 | `examples/error-hierarchies/rust/panic.rs` | Catching an unwinding panic and inspecting its payload. |
 
-This example requires Clang with C++23 `<expected>` support and `rustc`. The fetches are simulated. Run `./run error-hierarchies` to see the successful programs side by side.
+This example requires Clang with C++23 `<expected>` support and Cargo. The fetches are simulated. Run `./run error-hierarchies` to see the successful programs side by side.
 
 ### Ownership and borrowing
 
@@ -89,12 +91,12 @@ The harness checks the intentional C++ abnormal exit and keeps panic diagnostics
 
 ### Noexcept and moves
 
-Run `./run noexcept-moves` with a C++17 compiler and `rustc`. Three C++ programs compare copying, `noexcept` moving, and move-only types during vector growth; another prints inferred move traits. The Rust programs show `Vec` growth, moving and cloning a `String`, and a failed `try_reserve` that preserves the vector. The harness also contrasts the C++ `noexcept` and Rust `extern "C"` boundaries while containing their intentional aborts. [Notion notes](https://app.notion.com/p/415e5d67dda6804ca844c25ee2087d9e)
+Run `./run noexcept-moves` with a C++17 compiler and Cargo. Three C++ programs compare copying, `noexcept` moving, and move-only types during vector growth; another prints inferred move traits. The Rust programs show `Vec` growth, moving and cloning a `String`, and a failed `try_reserve` that preserves the vector. The harness also contrasts the C++ `noexcept` and Rust `extern "C"` boundaries while containing their intentional aborts. [Notion notes](https://app.notion.com/p/415e5d67dda6804ca844c25ee2087d9e)
 
 ## Adding an example
 
 1. Create `examples/<concept>/<language>/` and keep all files for the concept together.
-2. Add a small `run.sh` that sources `harness.sh`. Keep compilation and concept-specific assertions in the topic, and use the shared `run_sample` or `run_expected_abort` helpers for learner-facing execution.
+2. Add a small `run.sh` that sources `harness.sh`. Give Rust executables a `Cargo.toml` and use `harness_build_rust` when the runner needs to execute the binaries itself. Keep C++ compilation and concept-specific checks in the topic script.
 3. Register a stable ID in the root `run` script and document the concept here.
 
 Prefer examples that are focused, deterministic where possible, and explicit about whether compilation or runtime failure is intentional.
