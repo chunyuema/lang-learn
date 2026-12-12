@@ -7,4 +7,4 @@ repo_dir=$(CDPATH= cd -- "$example_dir/../../.." && pwd)
 
 # Keep the prompt visible while the program waits for input.
 harness_heading 'Rust macro practice'
-exec "${CARGO:-cargo}" run --quiet --manifest-path "$example_dir/Cargo.toml" -- "$@"
+exec "${CARGO:-cargo}" run --quiet --locked --manifest-path "$example_dir/Cargo.toml" -- "$@"

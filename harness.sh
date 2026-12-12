@@ -1,13 +1,17 @@
 #!/bin/sh
 
-# Shared presentation and process-control helpers for the topic runners.
-# Topic scripts still own compilation and concept-specific assertions.
+# Shared build, presentation, and process-control helpers for topic runners.
 
 harness_init() {
     HARNESS_BUILD_DIR=$(mktemp -d)
     export HARNESS_BUILD_DIR
     trap 'rm -rf "$HARNESS_BUILD_DIR"' EXIT
     ulimit -c 0
+}
+
+harness_build_rust() {
+    "${CARGO:-cargo}" build --quiet --locked --bins \
+        --manifest-path "$1" --target-dir "$HARNESS_BUILD_DIR"
 }
 
 harness_output() {

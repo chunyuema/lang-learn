@@ -50,12 +50,9 @@ if grep -Eq '^(caught:|main: still running)' "$(harness_output noexcept-boundary
     exit 1
 fi
 
-for sample in vec_growth string_move try_reserve unwind_boundary; do
-    rustc --edition=2021 -D warnings -C panic=unwind \
-        "$example_dir/rust/$sample.rs" -o "$HARNESS_BUILD_DIR/$sample"
-done
+harness_build_rust "$example_dir/rust/Cargo.toml"
 run_sample vec_growth 'Rust: Vec growth moves elements without Clone' \
-    "$HARNESS_BUILD_DIR/vec_growth"
+    "$HARNESS_BUILD_DIR/debug/vec_growth"
 awk '
     /^end / { ended = 1 }
     /^  clone / || (/^  drop / && !ended) { unexpected = 1 }
@@ -64,19 +61,19 @@ awk '
 ' "$(harness_output vec_growth)"
 
 run_sample string_move 'Rust: String move reuses the buffer; clone copies it' \
-    "$HARNESS_BUILD_DIR/string_move"
+    "$HARNESS_BUILD_DIR/debug/string_move"
 set -- $(awk '{print $NF}' "$(harness_output string_move)")
 test "$#" -eq 3
 test "$1" = "$2"
 test "$2" != "$3"
 
 run_sample try_reserve 'Rust: failed try_reserve preserves the Vec' \
-    "$HARNESS_BUILD_DIR/try_reserve"
+    "$HARNESS_BUILD_DIR/debug/try_reserve"
 grep -q '^error: ' "$(harness_output try_reserve)"
 grep -Fq 'values are still [1, 2, 3]' "$(harness_output try_reserve)"
 
 run_expected_abort unwind_boundary 'Rust: ordinary panic caught; extern "C" panic cannot unwind' \
-    "$HARNESS_BUILD_DIR/unwind_boundary"
+    "$HARNESS_BUILD_DIR/debug/unwind_boundary"
 grep -Fq 'ordinary caught: true' "$(harness_output unwind_boundary)"
 grep -Fq 'panic in a function that cannot unwind' "$(harness_output unwind_boundary)"
 if grep -q '^boundary caught:' "$(harness_output unwind_boundary)"; then
