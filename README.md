@@ -47,6 +47,10 @@ Each topic owns its sources, compilation flags, concept-specific checks, and a s
 
 ## Examples
 
+### Macro practice
+
+Run `./run macro` for the [Rust macro examples](examples/macro/rust/README.md). Add `--input` to try parsing a floating-point number.
+
 ### Error hierarchies
 
 The [Notion notes](https://springbound.notion.site/Error-hierarchies-exceptions-vs-nested-enums-413e5d67dda680928e80e372f34c7a98) compare how C++ and Rust preserve error details as a failure moves through a program.
