@@ -20,7 +20,7 @@ For this example, moving the join in `good_program()` to just after the `catch` 
 
 ## Why the whole process aborts
 
-The main thread runs the destructor, which calls `std::terminate()`. The example never installs a different handler with `std::set_terminate()`, so the default terminate handler calls `std::abort()`. That ends the process, including the main thread and the worker if it is still running. The outer `catch (...)` in `main()` handles thrown exceptions, and this abort happens through a function call.
+The main thread runs the destructor, which calls `std::terminate()`. The example never installs a different handler with `std::set_terminate()`, so the default terminate handler calls `std::abort()`. That ends the process, including the main thread and the worker if it is still running. The outer `catch (...)` in `main()` handles thrown exceptions, and this abort happens through a function call. [Sandor Dargo, *The Many Ways to End a C++ Program*](https://www.sandordargo.com/blog/2026/11/18/ways-to-end-a-cpp-program#stdabort)
 
 C++ requires an explicit choice for a joinable `std::thread` because both automatic behaviors have risks. Automatically joining can hang if the worker is waiting for a signal that the main thread would send in the handler. Automatically detaching can leave the worker using references to local objects that unwinding has already destroyed. [C++ committee discussion](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0206r0.html)
 
