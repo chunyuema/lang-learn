@@ -1,0 +1,12 @@
+[package]
+name = "thread-lifetime"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lints.rust]
+warnings = "deny"
+
+[[bin]]
+name = "thread_lifetime"
+path = "thread_lifetime.rs"

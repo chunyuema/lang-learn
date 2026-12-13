@@ -39,8 +39,8 @@ void good_program() {
 
 int main() {
     try {
-        // program();
-        good_program();
+        program();
+        // good_program();
     } catch (...) {
         // std::terminate() ends the process without entering this handler.
         cout << "An error occurred" << endl;

@@ -1,4 +1,4 @@
-# When destroying a C++ thread handle aborts the process
+# Thread handle lifetime in C++ and Rust
 
 In [thread-and-crash.cpp](cpp/thread-and-crash.cpp), the main thread starts a worker by constructing `std::thread t1(task1)`. The worker runs `task1()`. The object `t1` lives on the main thread's stack and is the handle the main thread uses to join or detach the worker. Even after the worker finishes, that handle stays joinable until it is joined or detached.
 
@@ -24,7 +24,15 @@ The main thread runs the destructor, which calls `std::terminate()`. The example
 
 C++ requires an explicit choice for a joinable `std::thread` because both automatic behaviors have risks. Automatically joining can hang if the worker is waiting for a signal that the main thread would send in the handler. Automatically detaching can leave the worker using references to local objects that unwinding has already destroyed. [C++ committee discussion](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0206r0.html)
 
-## Run the example
+## Rust drops the handle during unwinding
+
+In [thread_lifetime.rs](rust/thread_lifetime.rs), `main()` calls `panic::catch_unwind(program)` on the main thread. Inside `program()`, `thread::spawn(task1)` starts the worker and returns its `JoinHandle`, stored in `t1`.
+
+1. `data[4]` panics on the main thread. The default panic hook prints the bounds error, and execution skips `t1.join()` and both prints around it. [Rust Book on panic and unwinding](https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html#unwinding-the-stack-or-aborting-in-response-to-a-panic)
+2. Unwinding out of `program()` drops its local `t1`. This is the same point at which C++ `program()` destroys its local thread handle. Dropping Rust's `JoinHandle` detaches the worker, which can keep running independently. The same detach rule applies on a normal scope exit. [Rust `JoinHandle` documentation](https://doc.rust-lang.org/std/thread/struct.JoinHandle.html)
+3. `catch_unwind` returns `Err` to `main()`, which prints `caught panic: true` and `main is still running.` The worker's print can appear at different points, depending on scheduling. [Rust `catch_unwind` documentation](https://doc.rust-lang.org/std/panic/fn.catch_unwind.html)
+
+## Run the examples
 
 From the repository root, run:
 
@@ -32,6 +40,8 @@ From the repository root, run:
 ./run thread-lifetime
 ```
 
-With `main()` calling `good_program()`, look for `Some error occurred!` before the abort. To observe the earlier abort, switch the call in `main()` to `program()` and run the same command. The runner's heading describes the `program()` case in both runs, so use the presence or absence of the handler message to tell the cases apart.
+The C++ `main()` calls `program()`, which aborts before printing `Some error occurred!`. Switch the call to `good_program()` to see the handler print before the abort.
 
 The worker's `Task 1 is running.` line depends on scheduling. The harness runs the example in a child process and reports `process aborted as expected` when the demonstration succeeds.
+
+The harness then builds and runs Rust. Look for `caught panic: true` and `main is still running.` after the panic diagnostic. To see both join messages, change `data[4]` to `data[2]` in the Rust example and rerun. On that path, the worker is joined and `main()` prints `caught panic: false`.
