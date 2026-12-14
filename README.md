@@ -93,6 +93,33 @@ The harness checks the intentional C++ abnormal exit and keeps panic diagnostics
 
 Run `./run noexcept-moves` with a C++17 compiler and Cargo. Three C++ programs compare copying, `noexcept` moving, and move-only types during vector growth; another prints inferred move traits. The Rust programs show `Vec` growth, moving and cloning a `String`, and a failed `try_reserve` that preserves the vector. The harness also contrasts the C++ `noexcept` and Rust `extern "C"` boundaries while containing their intentional aborts. [Notion notes](https://app.notion.com/p/415e5d67dda6804ca844c25ee2087d9e)
 
+### Network programming
+
+Run `./run network-programming` to walk the linked list from
+[`getifaddrs`](examples/network-programming/cpp/getifaddrs.cpp).
+On success, the function returns `0` and writes the first node's pointer into
+`head` through `&head`. Each line shows one node's interface name. Names can
+repeat because an interface can have multiple records. The loop follows
+`ifa_next` until it reaches `nullptr`, then `freeifaddrs(head)` releases the list.
+
+Pass an interface name to try
+[`getIfaceIP`](examples/network-programming/cpp/get_iface_ip.cpp):
+
+```sh
+./run network-programming lo0                # Loopback on macOS (lo on Linux)
+./run network-programming missing-interface  # No matching IPv4 address
+```
+
+`getIfaceIP` walks the same list. When a node has an IPv4 address and its
+name matches the argument, `getnameinfo` writes the numeric IP into `host`.
+The function frees the list and returns the address as a string. It returns
+an empty string when no IPv4 address is found or an API call fails.
+
+Both examples are adapted from the Chapter 4 `getIfaceIP` helper in
+*Building Low Latency Applications with C++*. The first isolates the list
+traversal. The second checks the result of `getnameinfo`.
+[Original source](https://github.com/PacktPublishing/Building-Low-Latency-Applications-with-CPP/blob/fc7061f3435009a5e8d78b2dc189c50b59317d58/Chapter4/socket_utils.h#L49-L65) · [Upstream MIT license](examples/network-programming/LICENSE)
+
 ## Adding an example
 
 1. Create `examples/<concept>/<language>/` and keep all files for the concept together.
