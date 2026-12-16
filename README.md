@@ -29,6 +29,8 @@ The topic runners use temporary build directories where practical. Cargo’s def
 .
 ├── harness.sh                  # Shared output and process-control helpers
 ├── run                         # Repository-level example dispatcher
+├── memory/
+│   └── memory-allocation/      # C++ allocation and object lifetime
 └── examples/
     ├── error-hierarchies/      # C++ exceptions/expected vs Rust Result/panic
     │   ├── cpp/
@@ -93,9 +95,15 @@ The harness checks the intentional C++ abnormal exit and keeps panic diagnostics
 
 Run `./run noexcept-moves` with a C++17 compiler and Cargo. Three C++ programs compare copying, `noexcept` moving, and move-only types during vector growth; another prints inferred move traits. The Rust programs show `Vec` growth, moving and cloning a `String`, and a failed `try_reserve` that preserves the vector. The harness also contrasts the C++ `noexcept` and Rust `extern "C"` boundaries while containing their intentional aborts. [Notion notes](https://app.notion.com/p/415e5d67dda6804ca844c25ee2087d9e)
 
+### Memory allocation
+
+Run `./run memory-allocation` to time ordinary `new`/`delete` and placement
+`new` in an aligned byte buffer.
+[Example walkthrough](memory/memory-allocation/README.md)
+
 ## Adding an example
 
-1. Create `examples/<concept>/<language>/` and keep all files for the concept together.
+1. Keep all files for a concept together. For a root-level theme such as `memory/`, use `<theme>/<concept>/<language>/`. Existing examples also use `examples/<concept>/<language>/`.
 2. Add a small `run.sh` that sources `harness.sh`. Give Rust executables a `Cargo.toml` and use `harness_build_rust` when the runner needs to execute the binaries itself. Keep C++ compilation and concept-specific checks in the topic script.
 3. Register a stable ID in the root `run` script and document the concept here.
 
