@@ -11,6 +11,7 @@ thread-lifetime        Observe C++ termination from an unjoined thread
 thread-errors          Compare cross-thread failures in C++ and Rust
 noexcept-moves         Compare C++ and Rust moves during vector growth
 macro                  Run Rust macro practice with Cargo
+memory-allocation      Benchmark C++ new/delete and placement new
 EOF
 }
 
@@ -34,6 +35,10 @@ run_example() {
         macro)
             shift
             sh "$repo_dir/examples/macro/rust/run.sh" "$@"
+            ;;
+        memory-allocation)
+            shift
+            sh "$repo_dir/memory/memory-allocation/run.sh" "$@"
             ;;
         *)
             printf 'Unknown example: %s\n\n' "$1" >&2
