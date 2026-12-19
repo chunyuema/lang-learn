@@ -6,6 +6,6 @@ repo_dir=$(CDPATH= cd -- "$example_dir/../.." && pwd)
 . "$repo_dir/harness.sh"
 harness_init
 
-run_sample self-address 'Rust: addresses while borrowing and moving self' \
+run_sample partial-move 'Rust: partial moves' \
     "${CARGO:-cargo}" run --quiet --locked \
-        --manifest-path "$example_dir/rust/self-address/Cargo.toml"
+        --manifest-path "$example_dir/Cargo.toml"
