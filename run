@@ -13,6 +13,7 @@ thread-errors          Compare cross-thread failures in C++ and Rust
 noexcept-moves         Compare C++ and Rust moves during vector growth
 macro                  Run Rust macro practice with Cargo
 memory-allocation      Benchmark C++ new/delete and placement new
+take-and-swap          Explore Rust's mem::take and mem::swap
 EOF
 }
 
@@ -43,6 +44,9 @@ run_example() {
         memory-allocation)
             shift
             sh "$repo_dir/memory/memory-allocation/run.sh" "$@"
+            ;;
+        take-and-swap)
+            sh "$repo_dir/ownership-and-borrowing/take-and-swap/run.sh"
             ;;
         *)
             printf 'Unknown example: %s\n\n' "$1" >&2
