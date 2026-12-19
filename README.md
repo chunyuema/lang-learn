@@ -31,6 +31,8 @@ The topic runners use temporary build directories where practical. Cargo’s def
 ├── run                         # Repository-level example dispatcher
 ├── memory/
 │   └── memory-allocation/      # C++ allocation and object lifetime
+├── ownership-and-borrowing/
+│   └── self-address/           # Moving and borrowing `self` in Rust
 └── examples/
     ├── error-hierarchies/      # C++ exceptions/expected vs Rust Result/panic
     │   ├── cpp/
@@ -38,8 +40,6 @@ The topic runners use temporary build directories where practical. Cargo’s def
     ├── noexcept-moves/         # Move behavior and non-unwinding boundaries
     │   ├── cpp/
     │   └── rust/
-    ├── ownership-and-borrowing/
-    │   └── rust/self-address/  # Moving and borrowing `self`
     ├── thread-lifetime/
     │   └── cpp/                # Joinable thread destruction
     └── thread-errors/
@@ -70,7 +70,7 @@ This example requires Clang with C++23 `<expected>` support and Cargo. The fetch
 
 ### Ownership and borrowing
 
-The Rust self-address example prints stack and heap addresses before and after borrowing or moving a value. Exact addresses vary on every run; compare the relationships between them.
+Run `./run ownership-self-address` to print stack and heap addresses before and after borrowing or moving a Rust value. Exact addresses vary on every run; compare the relationships between them. The source is in [ownership-and-borrowing/self-address](ownership-and-borrowing/self-address/).
 
 ### Thread lifetime
 

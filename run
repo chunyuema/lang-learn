@@ -21,7 +21,7 @@ run_example() {
             sh "$repo_dir/examples/error-hierarchies/run.sh"
             ;;
         ownership-self-address)
-            sh "$repo_dir/examples/ownership-and-borrowing/run.sh"
+            sh "$repo_dir/ownership-and-borrowing/self-address/run.sh"
             ;;
         thread-lifetime)
             sh "$repo_dir/examples/thread-lifetime/run.sh"

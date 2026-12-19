@@ -8,4 +8,4 @@ harness_init
 
 run_sample self-address 'Rust: addresses while borrowing and moving self' \
     "${CARGO:-cargo}" run --quiet --locked \
-        --manifest-path "$example_dir/rust/self-address/Cargo.toml"
+        --manifest-path "$example_dir/rust/Cargo.toml"
