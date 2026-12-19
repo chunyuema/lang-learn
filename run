@@ -7,6 +7,7 @@ list_examples() {
     cat <<'EOF'
 error-hierarchies       Compare typed error propagation in C++ and Rust
 ownership-self-address Observe Rust moves, borrows, and object addresses
+partial-move           Observe partial moves in Rust
 thread-lifetime        Observe C++ termination from an unjoined thread
 thread-errors          Compare cross-thread failures in C++ and Rust
 noexcept-moves         Compare C++ and Rust moves during vector growth
@@ -22,6 +23,9 @@ run_example() {
             ;;
         ownership-self-address)
             sh "$repo_dir/ownership-and-borrowing/self-address/run.sh"
+            ;;
+        partial-move)
+            sh "$repo_dir/ownership-and-borrowing/partial-move/run.sh"
             ;;
         thread-lifetime)
             sh "$repo_dir/examples/thread-lifetime/run.sh"

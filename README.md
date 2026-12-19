@@ -72,6 +72,8 @@ This example requires Clang with C++23 `<expected>` support and Cargo. The fetch
 
 Run `./run ownership-self-address` to print stack and heap addresses before and after borrowing or moving a Rust value. Exact addresses vary on every run; compare the relationships between them. The source is in [ownership-and-borrowing/self-address](ownership-and-borrowing/self-address/).
 
+Run `./run partial-move` to compare moving struct fields and matching an `Option<String>` by value, shared reference, and mutable reference. The source is in [ownership-and-borrowing/partial-move](ownership-and-borrowing/partial-move/).
+
 ### Thread lifetime
 
 The C++ example demonstrates why destroying a joinable `std::thread` calls `std::terminate`, including when another exception is already unwinding the stack. Its abnormal exit is intentional and counted as a successful observation by the harness.

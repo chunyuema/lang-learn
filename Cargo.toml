@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = [
+    "examples/*/rust",
+    "ownership-and-borrowing/*/rust",
+    "ownership-and-borrowing/partial-move",
+]
