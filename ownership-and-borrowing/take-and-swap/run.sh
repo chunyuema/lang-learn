@@ -6,6 +6,11 @@ repo_dir=$(CDPATH= cd -- "$example_dir/../.." && pwd)
 . "$repo_dir/harness.sh"
 harness_init
 
+"${CXX:-c++}" -std=c++17 -Wall -Wextra -Werror \
+    "$example_dir/cpp/exchange.cpp" -o "$HARNESS_BUILD_DIR/exchange"
+run_sample exchange 'C++: std::exchange and vector element addresses' \
+    "$HARNESS_BUILD_DIR/exchange"
+
 run_sample take-and-swap 'Rust: mem::take and mem::swap' \
     "${CARGO:-cargo}" run --quiet --locked \
         --manifest-path "$example_dir/rust/Cargo.toml"
