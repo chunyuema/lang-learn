@@ -11,6 +11,6 @@ harness_init
 run_sample exchange 'C++: std::exchange and vector element addresses' \
     "$HARNESS_BUILD_DIR/exchange"
 
-run_sample take-and-swap 'Rust: mem::take and mem::swap' \
+run_sample take-and-swap 'Rust: mem::take, mem::swap and mem::replace' \
     "${CARGO:-cargo}" run --quiet --locked \
         --manifest-path "$example_dir/rust/Cargo.toml"
