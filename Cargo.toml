@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "examples/*/rust",
+    "error-handling/*/rust",
     "ownership-and-borrowing/*/rust",
     "ownership-and-borrowing/partial-move",
 ]

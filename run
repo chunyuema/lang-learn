@@ -20,7 +20,7 @@ EOF
 run_example() {
     case "$1" in
         error-hierarchies)
-            sh "$repo_dir/examples/error-hierarchies/run.sh"
+            sh "$repo_dir/error-handling/error-hierarchies/run.sh"
             ;;
         ownership-self-address)
             sh "$repo_dir/ownership-and-borrowing/self-address/run.sh"
@@ -29,10 +29,10 @@ run_example() {
             sh "$repo_dir/ownership-and-borrowing/partial-move/run.sh"
             ;;
         thread-lifetime)
-            sh "$repo_dir/examples/thread-lifetime/run.sh"
+            sh "$repo_dir/error-handling/thread-lifetime/run.sh"
             ;;
         thread-errors)
-            sh "$repo_dir/examples/thread-errors/run.sh"
+            sh "$repo_dir/error-handling/thread-errors/run.sh"
             ;;
         noexcept-moves)
             sh "$repo_dir/examples/noexcept-moves/run.sh"
