@@ -23,6 +23,10 @@ name = "self_addr"
 version = "0.1.0"
 
 [[package]]
+name = "take-and-swap"
+version = "0.1.0"
+
+[[package]]
 name = "thread-errors"
 version = "0.1.0"
 
