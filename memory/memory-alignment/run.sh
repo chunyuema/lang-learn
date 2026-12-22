@@ -11,3 +11,7 @@ harness_init
 
 run_sample sizeof-alignof 'C++: sizeof and alignof' \
     "$HARNESS_BUILD_DIR/sizeof-alignof"
+
+run_sample rust-alignment 'Rust: memory alignment' \
+    "${CARGO:-cargo}" run --quiet --locked \
+        --manifest-path "$example_dir/rust/Cargo.toml" --target-dir "$HARNESS_BUILD_DIR"

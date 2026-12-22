@@ -5,4 +5,5 @@ members = [
     "error-handling/*/rust",
     "ownership-and-borrowing/*/rust",
     "ownership-and-borrowing/partial-move",
+    "memory/*/rust",
 ]

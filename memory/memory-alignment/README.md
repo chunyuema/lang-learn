@@ -6,8 +6,9 @@ From the repository root, run:
 ./run memory-alignment
 ```
 
-The runner builds and runs [sizeof_alignof.cpp](cpp/sizeof_alignof.cpp). The
-example compares four structures, each containing eight `double`s.
+The runner builds and runs [sizeof_alignof.cpp](cpp/sizeof_alignof.cpp) and
+the [Rust example](rust/src/main.rs). Both compare four structures containing
+eight floating-point values, with natural, 32-, 64-, and 128-byte alignment.
 
 ## Size and alignment
 
