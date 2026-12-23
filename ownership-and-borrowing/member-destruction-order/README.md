@@ -111,6 +111,11 @@ destructor. Rust drops struct fields in declaration order, unlike C++'s
 reverse declaration order. Specialized self-referential designs are possible,
 but must ensure both stable references and valid lifetimes.
 
+The runnable [Rust example](rust/src/main.rs) uses `Rc<RefCell<Pool>>` in a
+`Service` to share ownership: Rust drops
+its `pool` field first, but the handle's `Rc` keeps the pool alive while the
+handle returns its value. `RefCell` checks mutable borrowing at runtime.
+
 ## Run the example
 
 From the `lang-learn` repository root:
@@ -119,6 +124,6 @@ From the `lang-learn` repository root:
 ./run member-destruction-order
 ```
 
-The good and shared-pointer cases run first. The runner executes the program
-in a separate process because the bad case intentionally has undefined
+The Rust example runs first, followed by the C++ good and shared-pointer cases.
+The runner executes the C++ program in a separate process because its bad case intentionally has undefined
 behavior; its output and exit status can vary between runs and builds.

@@ -6,6 +6,10 @@ repo_dir=$(CDPATH= cd -- "$example_dir/../.." && pwd)
 . "$repo_dir/harness.sh"
 harness_init
 
+run_sample member-destruction-order-rust 'Rust: shared pool ownership' \
+    "${CARGO:-cargo}" run --quiet --locked \
+        --manifest-path "$example_dir/rust/Cargo.toml"
+
 "${CXX:-c++}" -std=c++17 -Wall -Wextra -Werror \
     "$example_dir/cpp/member_destruction_order.cpp" -o "$HARNESS_BUILD_DIR/member_destruction_order"
 harness_heading 'C++: member destruction order'
