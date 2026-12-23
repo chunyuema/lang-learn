@@ -14,6 +14,7 @@ noexcept-moves         Compare C++ and Rust moves during vector growth
 macro                  Run Rust macro practice with Cargo
 memory-allocation      Benchmark C++ new/delete and placement new
 take-and-swap          Explore Rust take and swap and C++ exchange
+member-destruction-order Explore C++ member lifetimes and destruction order
 EOF
 }
 
@@ -47,6 +48,9 @@ run_example() {
             ;;
         take-and-swap)
             sh "$repo_dir/ownership-and-borrowing/take-and-swap/run.sh"
+            ;;
+        member-destruction-order)
+            sh "$repo_dir/ownership-and-borrowing/member-destruction-order/run.sh"
             ;;
         *)
             printf 'Unknown example: %s\n\n' "$1" >&2
