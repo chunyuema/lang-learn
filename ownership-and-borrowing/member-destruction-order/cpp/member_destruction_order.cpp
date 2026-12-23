@@ -1,4 +1,5 @@
 #include <iostream>
+#include <memory>
 #include <vector>
 
 struct Pool {
@@ -38,12 +39,42 @@ struct GoodService {
     GoodService() { handle.pool = &pool; }
 };
 
+struct Handle2 {
+    std::shared_ptr<Pool> pool; // Shares ownership of the pool.
+    int value = 42;
+
+    ~Handle2() {
+        std::cout << "  Destroying handle\n";
+        // The pointer can be empty if Service construction fails.
+        if (pool) {
+            std::cout << "  Returning value to pool\n";
+            pool->release(value);
+        }
+    }
+};
+
+struct Service {
+    Handle2 handle;             // Destroyed second.
+    std::shared_ptr<Pool> pool; // Destroyed first; handle.pool still owns it.
+
+    Service() {
+        pool = std::make_shared<Pool>();
+        handle.pool = pool;
+    }
+};
+
 int main() {
     std::cout << std::unitbuf;
     {
         std::cout << "Good order: handle returns its value first\n";
         GoodService service;
         std::cout << "  Both members are alive\n";
+    }
+
+    {
+        std::cout << "\nUsing a shared pointer\n";
+        Service service;
+        std::cout << "  Both shared pointers own the pool\n";
     }
 
     {

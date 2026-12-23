@@ -1,9 +1,10 @@
 # Member destruction order and object lifetime
 
 The [C++ example](cpp/member_destruction_order.cpp) explores what happens when
-one member refers to another during destruction. A `Service` contains a
-`Pool` and a `Handle`; the handle holds a non-owning pointer to the pool and
-returns a value to its vector in its destructor.
+one member refers to another during destruction. `GoodService` and `BadService`
+contain a `Pool` and a `Handle`; the handle holds a non-owning pointer to the
+pool and returns a value to its vector in its destructor. A third service
+compares this with shared ownership.
 
 ## Declaration order determines destruction order
 
@@ -28,11 +29,21 @@ the `Pool` destructor body finishes. When the handle subsequently calls
 `pool->release(42)`, it tries to use an object whose lifetime has ended. This
 is **undefined behavior**.
 
+## Shared ownership
+
+`Service` uses `std::shared_ptr<Pool>` for both its pool member and the
+`Handle2` member's pointer. Both share ownership of a separately allocated
+pool. Like `BadService`, it declares the handle first, so the service's pool
+pointer is destroyed first. That only releases one owner: `handle.pool` keeps
+the pool alive while `Handle2` returns `42`. When the handle's shared pointer
+is destroyed after its destructor body, the pool is destroyed if no owners
+remain. The null check also handles an empty pointer if construction fails.
+
 ## Storage is not the same as an object's lifetime
 
-The `Pool` and its vector are members stored within the service. Their former
-storage remains within the service's storage during member destruction, and
-the handle still holds a pointer value. Neither fact keeps the `Pool` or
+In `BadService`, the `Pool` and its vector are stored within the service. Their
+former storage remains within the service's storage during member destruction,
+and the handle still holds a pointer value. Neither fact keeps the `Pool` or
 vector alive or makes access through the pointer valid.
 
 The vector's elements occupy separate dynamically allocated storage. The
@@ -50,6 +61,6 @@ From the `lang-learn` repository root:
 ./run member-destruction-order
 ```
 
-The good case runs first. The runner executes the program in a separate process
-because the bad case intentionally has undefined behavior; its output and
-exit status can vary between runs and builds.
+The good and shared-pointer cases run first. The runner executes the program
+in a separate process because the bad case intentionally has undefined
+behavior; its output and exit status can vary between runs and builds.
