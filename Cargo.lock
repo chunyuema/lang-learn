@@ -15,6 +15,10 @@ name = "member-destruction-order"
 version = "0.1.0"
 
 [[package]]
+name = "memory-alignment"
+version = "0.1.0"
+
+[[package]]
 name = "noexcept-moves"
 version = "0.1.0"
 
