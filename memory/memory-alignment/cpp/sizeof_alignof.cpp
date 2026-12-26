@@ -25,7 +25,7 @@ struct alignas(128) AlignedData128 {
 template <typename T>
 void inspect(const T& obj) {
     auto addr = reinterpret_cast<std::uintptr_t>(&obj);
-    std::cout << "size: " << sizeof(T) << "\n";
+    std::cout << "size: " << sizeof(T) << " bytes\n";
     std::cout << "alignment of double: " << alignof(double) << "\n";
     std::cout << "alignment of " << typeid(T).name() << ": "<<  alignof(T) << "\n";
     std::cout << "address: " << addr << "\n";

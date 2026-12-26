@@ -23,9 +23,12 @@ fn inspect<T>(name: &str, value: &T) {
     let address = value as *const T as usize;
 
     println!("---- {name} ----");
-    println!("type: {}", std::any::type_name::<T>());
-    println!("size: {}", size_of::<f64>());
-    println!("size: {}", size_of::<T>());
+    println!("size of f64: {} bytes", size_of::<f64>());
+    println!(
+        "size of {}: {} bytes",
+        std::any::type_name::<T>(),
+        size_of::<T>()
+    );
     println!("alignment: {}", align_of::<T>());
     println!("address: {address}");
     println!("address % 32: {}", address % 32);
