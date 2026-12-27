@@ -16,6 +16,7 @@ memory-allocation      Benchmark C++ new/delete and placement new
 memory-alignment       Explore memory alignment in C++
 take-and-swap          Explore Rust take and swap and C++ exchange
 member-destruction-order Explore C++ member lifetimes and destruction order
+recursive-list         Compare raw and owning pointers in recursive lists
 EOF
 }
 
@@ -55,6 +56,9 @@ run_example() {
             ;;
         member-destruction-order)
             sh "$repo_dir/ownership-and-borrowing/member-destruction-order/run.sh"
+            ;;
+        recursive-list)
+            sh "$repo_dir/ownership-and-borrowing/recursive-list/run.sh"
             ;;
         *)
             printf 'Unknown example: %s\n\n' "$1" >&2
