@@ -27,7 +27,7 @@ name = "partial-move"
 version = "0.1.0"
 
 [[package]]
-name = "recursive-list"
+name = "references-and-pointers"
 version = "0.1.0"
 
 [[package]]
