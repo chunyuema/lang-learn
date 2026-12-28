@@ -16,6 +16,7 @@ memory-allocation      Benchmark C++ new/delete and placement new
 memory-alignment       Explore memory alignment in C++
 take-and-swap          Explore Rust take and swap and C++ exchange
 member-destruction-order Explore C++ member lifetimes and destruction order
+references-and-pointers Compare references and pointers in Rust and C++
 EOF
 }
 
@@ -55,6 +56,9 @@ run_example() {
             ;;
         member-destruction-order)
             sh "$repo_dir/ownership-and-borrowing/member-destruction-order/run.sh"
+            ;;
+        references-and-pointers)
+            sh "$repo_dir/ownership-and-borrowing/references-and-pointers/run.sh"
             ;;
         *)
             printf 'Unknown example: %s\n\n' "$1" >&2
